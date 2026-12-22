@@ -28,14 +28,17 @@ h3{font-size:19px;font-weight:600;line-height:1.35}
 .eyebrow span{margin-inline-start:auto;font-weight:500;color:var(--mute)}
 /* header */
 header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px);max-width:1440px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto;line-height:1.25}
 .mono{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--brass);color:var(--petrol);font:600 15px "IBM Plex Serif",serif;flex:none}
 :root[data-theme=dark] .mono{color:var(--brass-ink)}
 .brand b{font-size:14px;font-weight:600;letter-spacing:.01em}
 .brand small{display:block;font-size:13px;color:var(--mute)}
 .langbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--petrol);background:var(--petrol);color:#fff;font:600 15px "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;cursor:pointer}
-.cvbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.magbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #c9a96e;background:linear-gradient(135deg,#fbf6ec,#f3e7cf);color:#0e3b4a;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.magbtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(201,169,110,.35)}
+@media(max-width:1280px){.magbtn{padding:0 12px;font-size:14px}.cvbtn{padding:0 12px;font-size:14px}}@media(min-width:861px) and (max-width:1180px){.magbtn span{display:none}.magbtn{width:44px;padding:0;justify-content:center}}@media(max-width:860px){.magbtn{padding:0 12px;font-size:13.5px;min-height:40px}}@media(max-width:520px){.magbtn span{display:none}.magbtn{width:40px;padding:0;justify-content:center}}
+.cvbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
 nav.sec{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;max-width:1240px;margin:0 auto;scrollbar-width:none}
 nav.sec a{flex:none;font-size:14px;text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;white-space:nowrap}
 nav.sec a.on{background:var(--stone);color:var(--ink);font-weight:600}
