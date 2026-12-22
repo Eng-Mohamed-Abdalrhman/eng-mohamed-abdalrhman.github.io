@@ -11,7 +11,11 @@ const CONFIG={
 };
 /* Document samples (AutoCAD, BOQ, reports…) — add items here when supplied:
    {type:"autocad", img:"docs/plan-01.jpg", en:"Title", ar:"العنوان"} */
-const DOCS=[];
+const DOCS=[]; /* legacy, unused */
+/* Engineering drawings — display copies in img/drawings/{full,thumb}/dNN.jpg (originals kept off-site) */
+const DWG=[{"k": "arch", "en": ["Architectural Plans", "Floor plans for villas and office floors — room layouts, dimensions and areas."], "ar": ["المخططات المعمارية", "مساقط الفلل وأدوار المكاتب — توزيع الفراغات والأبعاد والمساحات."], "i": [["d01", "Villa — ground floor plan (1:100)", "فيلا — مسقط الدور الأرضي (1:100)"], ["d02", "Villa — first floor plan (1:100)", "فيلا — مسقط الدور الأول (1:100)"], ["d04", "BSF Villa 8 — ground floor and landscape layout", "فيلا BSF رقم 8 — مسقط الدور الأرضي وتنسيق الموقع"], ["d03", "Executive office floor — layout with room areas", "دور مكاتب إدارية — التوزيع ومساحات الغرف"]]}, {"k": "elec", "en": ["Electrical, Lighting & Ceiling Drawings", "Lighting, ceiling, data/TV/telephone and sleeve-coordination layouts for building services."], "ar": ["مخططات الكهرباء والإنارة والأسقف", "مخططات الإنارة والأسقف والبيانات والتلفزيون والهاتف وتنسيق فتحات التمديدات."], "i": [["d05", "Ground floor — lighting layout", "الدور الأرضي — مخطط الإنارة"], ["d06", "Ground floor — ceiling layout", "الدور الأرضي — مخطط الأسقف"], ["d07", "Ground floor — data, TV, telephone & home automation", "الدور الأرضي — البيانات والتلفزيون والهاتف والتحكم المنزلي"], ["d08", "Ground floor — MEP sleeves coordination", "الدور الأرضي — تنسيق فتحات التمديدات (Sleeves)"], ["d09", "Bayt Al Tawazun — second floor electrical plan", "بيت التوازن — مخطط كهرباء الدور الثاني"]]}, {"k": "int", "en": ["Interior & Furniture Layouts", "Office, reception, lounge, gym and suite space planning with furniture and flooring layouts."], "ar": ["مخططات التصميم الداخلي وتوزيع الأثاث", "تخطيط فراغات المكاتب والاستقبال والصالات والصالة الرياضية والأجنحة مع توزيع الأثاث والأرضيات."], "i": [["d10", "Office floor — directors' offices and open workstations", "دور مكاتب — مكاتب المديرين ومحطات العمل المفتوحة"], ["d12", "Reception lobby and secretary offices", "الاستقبال ومكاتب السكرتارية"], ["d11", "Office suite — furniture layout", "جناح مكاتب — توزيع الأثاث"], ["d13", "Lounge and coffee bar — two layout options", "صالة جلوس وركن قهوة — خياران للتوزيع"], ["d14", "Home gym — furniture plan (1:35)", "صالة رياضية منزلية — مخطط الأثاث (1:35)"], ["d15", "Private suite — furniture plan (1:70)", "جناح خاص — مخطط الأثاث (1:70)"], ["d16", "Office floor — porcelain and carpet flooring layout", "دور مكاتب — توزيع أرضيات البورسلين والموكيت"]]}, {"k": "ext", "en": ["Landscape & External Layouts", "Garden, paving and padel-court layouts with set-out dimensions."], "ar": ["مخططات تنسيق الموقع والأعمال الخارجية", "مخططات الحدائق والممرات وملاعب البادل مع أبعاد التوقيع."], "i": [["d17", "BSF Villa 8 — landscape and paving layout (June 2026)", "فيلا BSF رقم 8 — تنسيق الموقع والممرات (يونيو 2026)"], ["d18", "Canary Vista — padel courts and interlock design", "كناري فيستا — ملاعب البادل وتصميم الإنترلوك"]]}];
+const ORDER=[41, 91, 83, 12, 60, 85, 77, 9, 58, 93, 78, 69, 64, 84, 92, 88, 76, 63, 87, 79, 65, 61, 86, 89, 82, 59, 90, 81, 66, 72, 67, 74, 68, 73, 70, 71, 11, 30, 49, 31, 80, 48, 25, 62, 34, 75, 27, 29, 10, 54, 47, 35, 46, 55, 6, 56, 3, 32, 37, 43, 40, 38, 44, 36, 45, 50, 39, 51, 42, 57, 52, 53, 33, 1, 17, 2, 19, 5, 24, 14, 23, 15, 20, 16, 8, 22, 18, 26, 21, 13, 7, 4]; /* 'All' gallery order: premium finished works first, then construction, specialised trades, external works and interlock last */
+
 /* Certificates — originals in docs/certs/*.pdf, previews in img/certs/<id>.jpg (+ -t.jpg thumbnail) */
 const SCE={id:"sce-professional-accreditation",no:"1014930",start:["03 February 2024","03 فبراير 2024"],until:["02 March 2027","02 مارس 2027"]};
 const BIM={id:"bim-diploma",hours:220,all:"docs/certs/bim-diploma-all-certificates.pdf",
@@ -83,7 +87,7 @@ let PREVIEW=false;try{PREVIEW=/[?&]preview\b/.test(location.search)}catch(e){}
 
 const T={
 en:{dir:"ltr",lang:"العربية",cv:"Download CV",role:"Civil Engineer",
- nav:[["home","Home"],["profile","Profile"],["capabilities","Technical office"],["leadership","Leadership"],["practice","Engineering works"],["gallery","Gallery"],["documents","Documents"],["experience","Experience"],["education","Education"],["contact","Contact"]],
+ nav:[["home","Home"],["profile","Profile"],["capabilities","Technical office"],["leadership","Leadership"],["practice","Engineering works"],["documents","Drawings"],["gallery","Gallery"],["experience","Experience"],["education","Education"],["contact","Contact"]],
  kick:"Engineering Portfolio · Kingdom of Saudi Arabia",
  title:'Civil Engineer — <em>Project &amp; Site Engineering · Technical Office · Project Management</em>',
  intro:"Civil engineer with 7+ years across construction supervision, finishing and fit-out, maintenance and renovation, and engineering administration — working between the site, the technical office and the project team: execution follow-up, design and drafting, quantity surveying, documentation, coordination and workforce leadership.",
@@ -107,7 +111,7 @@ en:{dir:"ltr",lang:"العربية",cv:"Download CV",role:"Civil Engineer",
  viewPh:"View photographs",
  seqH:[["Ceilings and interior finishes","Stages of the work type; photographs may come from different sites."],["Roof waterproofing — torch-applied membrane","Stages of the work type."],["Interlock paving — from rework to handover","Stages of the work type."]],
  galEy:"Engineering gallery",galH:"Site photographs",all:"All",photos:"photographs",
- docEy:"Documentation & reports",docH:"Drawings, quantities and reports",docL:"Samples of technical-office work — AutoCAD drawings, engineering plans, BOQ samples and reports — will be published here.",
+ mag:"View Portfolio Magazine",docEy:"Technical office & engineering drawings",docH:"Engineering drawings from the technical office",docL:"A selection of architectural, electrical, interior and landscape drawings from projects Mohamed has worked on — prepared, reviewed or coordinated as part of technical-office and site work.",dwgNote:"Drawings are shown as a record of engineering work. Title blocks and the names of designers, consultants and contractors are kept as issued.",dwgFull:"Open full resolution",dwgCount:"drawings",
  docTypes:[["AutoCAD drawings","Plans, details and sections"],["Engineering plans","Layouts and coordination drawings"],["Technical drawings","Shop and as-built references"],["BOQ samples","Bills of quantities and take-offs"],["Engineering reports","Daily, weekly and highlight reports"],["Project documentation","Requests, submittals and records"]],
  docDraft:"Review note: document samples pending — this block shows only in the review draft.",
  expEy:"Professional experience",expH:"Experience",current:"Current",pages:[["index.html","home","Home"],["projects.html","projects","Projects"],["organizations.html","orgs","Organizations"],["jobs.html","jobs","My Jobs"],["certifications.html","certs","Certifications"]],
@@ -142,7 +146,7 @@ en:{dir:"ltr",lang:"العربية",cv:"Download CV",role:"Civil Engineer",
  crs:"Course",hrs:"hours",from:"From",to:"to",pdf:"Open PDF",view:"View",allPdf:"All BIM certificates (PDF)",certsAll:"All certificates",
  waL:"WhatsApp",callL:"Call",mailL:"Email",reachH:"Contact directly",waT:"Chat on WhatsApp",callT:"Call +966 50 604 8872",mailT:"Send an email"},
 ar:{dir:"rtl",lang:"English",cv:"تحميل السيرة الذاتية",role:"مهندس مدني",
- nav:[["home","الرئيسية"],["profile","الملف المهني"],["capabilities","المكتب الفني"],["leadership","القيادة"],["practice","الأعمال الهندسية"],["gallery","المعرض"],["documents","المستندات"],["experience","الخبرات"],["education","التعليم"],["contact","التواصل"]],
+ nav:[["home","الرئيسية"],["profile","الملف المهني"],["capabilities","المكتب الفني"],["leadership","القيادة"],["practice","الأعمال الهندسية"],["documents","المخططات"],["gallery","المعرض"],["experience","الخبرات"],["education","التعليم"],["contact","التواصل"]],
  kick:"البورتفوليو الهندسي · المملكة العربية السعودية",
  title:'مهندس مدني — <em>هندسة المشاريع والمواقع · المكتب الفني · إدارة المشاريع</em>',
  intro:"مهندس مدني بخبرة تزيد على 7 سنوات في الإشراف على أعمال الإنشاء والتشطيبات والتجهيزات الداخلية والصيانة والتجديد والإدارة الهندسية، يعمل بين الموقع والمكتب الفني وفريق المشروع: متابعة التنفيذ، والتصميم والرسم الهندسي، وحصر الكميات، والتوثيق، والتنسيق، وقيادة فرق العمل.",
@@ -166,7 +170,7 @@ ar:{dir:"rtl",lang:"English",cv:"تحميل السيرة الذاتية",role:"�
  viewPh:"عرض الصور",
  seqH:[["الأسقف والتشطيبات الداخلية","مراحل نوع العمل؛ قد تكون الصور من مواقع مختلفة."],["عزل الأسطح — لفائف بالحرارة","مراحل نوع العمل."],["رصف الإنترلوك — من الإزالة حتى التسليم","مراحل نوع العمل."]],
  galEy:"المعرض الهندسي",galH:"صور من المواقع",all:"الكل",photos:"صورة",
- docEy:"المستندات والتقارير",docH:"المخططات والكميات والتقارير",docL:"ستُنشر هنا نماذج من أعمال المكتب الفني: مخططات AutoCAD والمخططات الهندسية ونماذج جداول الكميات والتقارير.",
+ mag:"تصفّح مجلة البورتفوليو",docEy:"المكتب الفني والمخططات الهندسية",docH:"مخططات هندسية من أعمال المكتب الفني",docL:"مختارات من المخططات المعمارية والكهربائية ومخططات التصميم الداخلي وتنسيق المواقع من مشاريع عمل عليها محمد — إعداداً أو مراجعةً أو تنسيقاً ضمن أعمال المكتب الفني والموقع.",dwgNote:"تُعرض المخططات توثيقاً للأعمال الهندسية، مع الإبقاء على جداول العناوين وأسماء المصممين والاستشاريين والمقاولين كما صدرت.",dwgFull:"فتح بالدقة الكاملة",dwgCount:"مخططاً",
  docTypes:[["مخططات AutoCAD","مساقط وتفاصيل وقطاعات"],["المخططات الهندسية","مخططات التوزيع والتنسيق"],["الرسومات الفنية","مخططات تنفيذية ومخططات As-Built"],["نماذج جداول الكميات","جداول الكميات (BOQ) والحصر"],["التقارير الهندسية","تقارير يومية وأسبوعية وتقارير موجزة"],["توثيق المشاريع","الطلبات والاعتمادات والسجلات"]],
  docDraft:"ملاحظة مراجعة: نماذج المستندات قيد التجهيز — يظهر هذا الجزء في مسودة المراجعة فقط.",
  expEy:"الخبرات المهنية",expH:"الخبرات",current:"حالياً",pages:[["index.html","home","الرئيسية"],["projects.html","projects","المشاريع"],["organizations.html","orgs","الجهات والشركات"],["jobs.html","jobs","جهات العمل"],["certifications.html","certs","الشهادات"]],
@@ -215,7 +219,7 @@ const CAPS=[
 const AREAS=[
  {k:"interiors",img:91,en:"Finishing & Interior Works",ar:"أعمال التشطيبات والأعمال الداخلية",i:[["Finishing works","أعمال التشطيبات"],["Tile works","أعمال البلاط"],["Marble & stone works","أعمال الرخام والحجر"],["Gypsum board works","أعمال الجبس بورد"],["All types of painting works","جميع أنواع أعمال الدهانات"],["Furniture & decoration works","أعمال الأثاث والديكور"],["Glass works","أعمال الزجاج"],["Vinyl flooring & carpet works","أعمال أرضيات الفينيل والموكيت"],["Kitchen works","أعمال المطابخ"],["Wooden works","الأعمال الخشبية"]]},
  {k:"gypsum",img:80,en:"Technical & Building Systems",ar:"الأنظمة الفنية وأنظمة المباني",i:[["Data & low-current systems","أنظمة البيانات والتيار الخفيف"],["HVAC & air-conditioning works","أعمال التكييف والتهوية (HVAC)"],["Cooling & refrigeration works","أعمال التبريد"],["Fire-fighting systems","أنظمة مكافحة الحريق"],["Electrical works","الأعمال الكهربائية"],["Plumbing works","أعمال السباكة"]]},
- {k:"interlock",img:17,en:"External & Landscape Works",ar:"الأعمال الخارجية وتنسيق المواقع",i:[["Landscape works","أعمال تنسيق المواقع (اللاندسكيب)"],["External works","الأعمال الخارجية"],["External paving","الرصف الخارجي"],["Interlock works","أعمال الإنترلوك"],["Roads & parking areas","الطرق والمواقف"]]},
+ {k:"interlock",img:1,en:"External & Landscape Works",ar:"الأعمال الخارجية وتنسيق المواقع",i:[["Landscape works","أعمال تنسيق المواقع (اللاندسكيب)"],["External works","الأعمال الخارجية"],["External paving","الرصف الخارجي"],["Interlock works","أعمال الإنترلوك"],["Roads & parking areas","الطرق والمواقف"]]},
  {k:"structure",img:54,en:"Construction, Maintenance & Development",ar:"الإنشاء والصيانة والتطوير",i:[["Civil construction","الأعمال المدنية"],["Building construction","إنشاء المباني"],["Maintenance works","أعمال الصيانة"],["Renovation works","أعمال التجديد"],["Development works","أعمال التطوير"],["Rehabilitation works","أعمال إعادة التأهيل"],["Improvement works","أعمال التحسين"],["Roof waterproofing","عزل الأسطح"],["Road works & bridges","أعمال الطرق والجسور"]]}];
 
 const CATS={interiors:["Villa interiors","التشطيبات الداخلية للفلل"],bath:["Bathrooms","الحمّامات"],joinery:["Flooring & joinery","الأرضيات والأعمال الخشبية"],tiles:["Tiles & marble","البلاط والرخام"],gypsum:["Ceilings & lighting","الأسقف والإنارة"],painting:["Painting & façades","الدهانات والواجهات"],fitout:["Office fit-out & glass","تجهيز المكاتب والزجاج"],structure:["Structural & construction","الإنشاءات والهيكل"],waterproofing:["Waterproofing","العزل المائي"],external:["Maintenance & rework","الصيانة وإعادة التنفيذ"],roads:["Roads & external works","الطرق والأعمال الخارجية"],interlock:["Interlock paving","رصف الإنترلوك"]};
@@ -327,7 +331,8 @@ function page(){
  const areas=AREAS.map((r,i)=>`<article class="area"><img src="img/thumb/${pad(r.img)}.jpg" alt="${esc(a?r.ar:r.en)}" loading="lazy"><div><h3><small>${String.fromCharCode(65+i)}</small>${a?r.ar:r.en}</h3><ul>${r.i.map(x=>`<li><span class="dot" aria-hidden="true"></span><span>${a?x[1]:x[0]}</span></li>`).join("")}</ul><button type="button" data-go="${r.k}">${t.viewPh}</button></div></article>`).join("");
  const cap=Object.fromEntries(P.map(p=>[p[0],a?p[3]:p[2]]));
  const seqs=SEQ.map((s,i)=>`<div><div class="seqh"><h3>${t.seqH[i][0]}</h3><p>${t.seqH[i][1]}</p></div><div class="steps">${s.map(n=>`<figure><img src="img/thumb/${pad(n)}.jpg" alt="${esc(cap[n])}" loading="lazy" data-open="${n}" data-set="s${i}"><figcaption>${cap[n]}</figcaption></figure>`).join("")}</div></div>`).join("");
- const docs=DOCS.length?`<div class="grid" style="margin-top:28px">${DOCS.map((d,i)=>`<button data-doc="${i}"><img src="${d.img}" alt="${esc(a?d.ar:d.en)}" loading="lazy"><span>${a?d.ar:d.en}</span></button>`).join("")}</div>`:`<div class="docs">${t.docTypes.map(d=>`<div class="doc">${ico.file}<div><h3>${d[0]}</h3><p>${d[1]}</p></div></div>`).join("")}</div>${CONFIG.draft?`<span class="draftnote">${t.docDraft}</span>`:""}`;
+ const dn=DWG.reduce((n,g)=>n+g.i.length,0);
+ const docs=DWG.map((g,gi)=>`<div class="dgrp"><h3><small>${String.fromCharCode(65+gi)}</small>${(a?g.ar:g.en)[0]}</h3><p>${(a?g.ar:g.en)[1]}</p><div class="dgrid">${g.i.map(d=>`<button type="button" data-dwg="${d[0]}" aria-label="${esc(a?d[2]:d[1])}"><img src="img/drawings/thumb/${d[0]}.jpg" alt="${esc(a?d[2]:d[1])}" loading="lazy"><span>${a?d[2]:d[1]}</span></button>`).join("")}</div></div>`).join("")+`<p class="dnote">${t.dwgNote}</p><p><a class="btn s mag" href="magazine.html?lang=${L}">${t.mag}</a></p>`;
  return `
 <section class="band" id="home"><div class="wrap hero">
  <div>
@@ -336,13 +341,13 @@ function page(){
   <div class="title">${t.title}</div>
   <p>${t.intro}</p>
   <ul class="pills">${t.pills.map(p=>`<li>${p}</li>`).join("")}</ul>
-  <div class="btns"><a class="btn p" href="#contact">${t.contact}</a><a class="btn s" href="${L=="ar"?"cv-ar.pdf":"cv.pdf"}">${t.cv}</a></div>
+  <div class="btns"><a class="btn p" href="#contact">${t.contact}</a><a class="btn s" href="${L=="ar"?"cv-ar.pdf":"cv.pdf"}">${t.cv}</a><a class="btn s mag" href="magazine.html?lang=${L}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>${t.mag}</a></div>
   ${reach("hero-r")}
  </div>
  <div class="plate">
   <figure class="p1">${CONFIG.photo?`<img src="${CONFIG.photo}" alt="${esc(nm)}" fetchpriority="high" style="object-position:50% 20%">`:""}<img ${CONFIG.photo?"hidden ":""}src="img/full/91.jpg" alt="${esc(t.tags[0])}" fetchpriority="high"><span class="tag">${t.tags[0]}</span></figure>
   <figure class="p2"><img src="img/full/60.jpg" alt="${esc(t.tags[1])}"><span class="tag">${t.tags[1]}</span></figure>
-  <figure class="p3 dwg">${dwg}<span class="tag">${t.tags[2]}</span></figure>
+  <figure class="p3 dwgimg"><button type="button" data-dwg="d05" aria-label="${esc(t.tags[2])}"><img src="img/drawings/hero-d05.jpg" alt="${esc(t.tags[2])}"></button><span class="tag">${t.tags[2]}</span></figure>
   <figure class="p4"><img src="img/thumb/83.jpg" alt="${esc(t.tags[3])}"><span class="tag">${t.tags[3]}</span></figure>
   <figure class="p5"><img src="img/thumb/64.jpg" alt="${esc(t.tags[4])}"><span class="tag">${t.tags[4]}</span></figure>
  </div>
@@ -367,7 +372,7 @@ function page(){
 <section class="band dark" id="leadership"><div class="wrap lead">
  <div><div class="eyebrow">${t.leadEy}<span>03</span></div><h2>${t.leadH}</h2><p class="lede">${t.leadL}</p>
   <ol>${t.lead.map(x=>`<li>${x}</li>`).join("")}</ol></div>
- <figure><img src="img/full/07.jpg" alt="${esc(t.leadH)}" loading="lazy">${CONFIG.teamSize?`<div class="stat"><b class="ltrnum">${CONFIG.teamSize}</b><span>${t.statL}</span></div>`:""}</figure>
+ <figure><img src="img/full/10.jpg" alt="${esc(t.leadH)}" loading="lazy">${CONFIG.teamSize?`<div class="stat"><b class="ltrnum">${CONFIG.teamSize}</b><span>${t.statL}</span></div>`:""}</figure>
 </div></section>
 
 <section class="band" id="practice"><div class="wrap">
@@ -377,18 +382,19 @@ function page(){
  <div class="seqs">${seqs}</div>
 </div></section>
 
+${DWG.length?`<section class="band" id="documents"><div class="wrap">
+ <div class="eyebrow">${t.docEy}<span>05</span></div>
+ <h2>${t.docH}</h2><p class="lede">${t.docL} <b class="ltrnum">${dn}</b> ${t.dwgCount}.</p>${docs}
+</div></section>`:""}
+
 <section class="band stone" id="gallery"><div class="wrap">
- <div class="eyebrow">${t.galEy}<span>05</span></div>
+ <div class="eyebrow">${t.galEy}<span>06</span></div>
  <h2>${t.galH}</h2>
  <div class="filters" id="filters" role="group"></div>
  <p class="count" id="count"></p>
  <div class="grid" id="grid"></div>
 </div></section>
 
-${DOCS.length||CONFIG.draft?`<section class="band" id="documents"><div class="wrap">
- <div class="eyebrow">${t.docEy}<span>06</span></div>
- <h2>${t.docH}</h2><p class="lede">${t.docL}</p>${docs}
-</div></section>`:""}
 
 <section class="band stone" id="experience"><div class="wrap">
  <div class="eyebrow">${t.expEy}<span>07</span></div>
@@ -462,7 +468,7 @@ function jobsPage(){
 }
 function renderGallery(){
  const t=T[L],a=L=="ar"?1:0;
- view=P.filter(p=>filter=="all"||p[1]==filter);
+ view=filter=="all"?ORDER.map(n=>P.find(p=>p[0]==n)).filter(Boolean):P.filter(p=>p[1]==filter);
  const keys=Object.keys(CATS).filter(k=>P.some(p=>p[1]==k));
  document.getElementById("filters").innerHTML=[["all",t.all,P.length],...keys.map(k=>[k,CATS[k][a],P.filter(p=>p[1]==k).length])].map(([k,l,n])=>`<button class="f" data-f="${k}" aria-pressed="${k==filter}">${l}<small>${n}</small></button>`).join("");
  document.getElementById("grid").innerHTML=view.map(p=>`<button data-open="${p[0]}" aria-label="${esc(a?p[3]:p[2])}"><img src="img/thumb/${pad(p[0])}.jpg" alt="${esc(a?p[3]:p[2])}" loading="lazy"><span>${a?p[3]:p[2]}</span></button>`).join("");
@@ -478,7 +484,7 @@ function render(keep){
  document.getElementById("hdrRole").textContent=t.role;
  document.getElementById("hdrCv").textContent=t.cv;document.getElementById("hdrCv").href=L=="ar"?"cv-ar.pdf":"cv.pdf";
  const lb=document.getElementById("lang");lb.textContent=t.lang;lb.lang=L=="ar"?"en":"ar";lb.setAttribute("aria-label",L=="ar"?"Switch to English":"التبديل إلى العربية");
- document.getElementById("secnav").innerHTML=(PAGE=="home"?t.nav:[]).filter(n=>n[0]!="home"&&(n[0]!="documents"||DOCS.length||CONFIG.draft)).map(([id,l])=>`<a href="#${id}" data-id="${id}">${l}</a>`).join("");
+ document.getElementById("secnav").innerHTML=(PAGE=="home"?t.nav:[]).filter(n=>n[0]!="home"&&(n[0]!="documents"||DWG.length)).map(([id,l])=>`<a href="#${id}" data-id="${id}">${l}</a>`).join("");
  document.getElementById("app").innerHTML=PAGE=="projects"?projectsPage():PAGE=="orgs"?orgsPage():PAGE=="jobs"?jobsPage():PAGE=="certs"?certsPage():page();
  document.getElementById("pagenav").innerHTML=t.pages.map(([h,k,l])=>`<a href="${h}"${k==PAGE?' aria-current="page" class="on"':""}>${l}</a>`).join("");
  document.getElementById("secnav").hidden=PAGE!="home";
@@ -502,6 +508,7 @@ document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]");if(g){filter=g.dataset.go;renderGallery();document.getElementById("gallery").scrollIntoView();return}
  const ce=e.target.closest("[data-cert]");if(ce){
   certList=[...document.querySelectorAll("[data-cert]")].map(x=>[x.dataset.cert,x.getAttribute("aria-label")]);certPos=certList.findIndex(x=>x[0]==ce.dataset.cert);mode="cert";show();try{dlg.showModal()}catch(err){dlg.setAttribute("open","")}return}
+ const dw=e.target.closest("[data-dwg]");if(dw){dwgList=DWG.flatMap(g=>g.i);dwgPos=dwgList.findIndex(x=>x[0]==dw.dataset.dwg);mode="dwg";show();try{dlg.showModal()}catch(err){dlg.setAttribute("open","")}return}
  const o=e.target.closest("[data-open]");if(o){mode="photo";
   const id=+o.dataset.open;
   list=o.dataset.set?[...document.querySelectorAll(`[data-set="${o.dataset.set}"]`)].map(x=>+x.dataset.open):view.map(p=>p[0]);
@@ -510,9 +517,9 @@ document.addEventListener("click",e=>{
 });
 const dlg=document.getElementById("lb"),li=document.getElementById("lbimg"),lc=document.getElementById("lbcap");
 let list=[],pos=0;
-let mode="photo",certList=[],certPos=0;
-function show(){if(mode=="cert"){const c=certList[certPos];li.src=`img/certs/${c[0]}.jpg`;li.alt=c[1];lc.textContent=`${c[1].replace(/^[^—]*— /,"")} — ${certPos+1} / ${certList.length}`;return}const a=L=="ar"?1:0,id=list[pos],p=P.find(x=>x[0]==id);li.src=`img/full/${pad(id)}.jpg`;li.alt=p?p[2+a]:"";lc.textContent=`${p?p[2+a]:""} — ${pos+1} / ${list.length}`}
-const step=d=>{if(mode=="cert")certPos=(certPos+d+certList.length)%certList.length;else pos=(pos+d+list.length)%list.length;show()};
+let mode="photo",certList=[],certPos=0,dwgList=[],dwgPos=0;
+function show(){lc.textContent="";if(mode=="dwg"){const d=dwgList[dwgPos],a=L=="ar"?1:0;li.src=`img/drawings/full/${d[0]}.jpg`;li.alt=d[1+a];lc.innerHTML=`${esc(d[1+a])} — ${dwgPos+1} / ${dwgList.length} · <a href="img/drawings/full/${d[0]}.jpg" target="_blank" rel="noopener">${T[L].dwgFull}</a>`;return}if(mode=="cert"){const c=certList[certPos];li.src=`img/certs/${c[0]}.jpg`;li.alt=c[1];lc.textContent=`${c[1].replace(/^[^—]*— /,"")} — ${certPos+1} / ${certList.length}`;return}const a=L=="ar"?1:0,id=list[pos],p=P.find(x=>x[0]==id);li.src=`img/full/${pad(id)}.jpg`;li.alt=p?p[2+a]:"";lc.textContent=`${p?p[2+a]:""} — ${pos+1} / ${list.length}`}
+const step=d=>{if(mode=="dwg")dwgPos=(dwgPos+d+dwgList.length)%dwgList.length;else if(mode=="cert")certPos=(certPos+d+certList.length)%certList.length;else pos=(pos+d+list.length)%list.length;show()};
 document.getElementById("prev").onclick=()=>step(-1);
 document.getElementById("next").onclick=()=>step(1);
 document.getElementById("close").onclick=()=>dlg.close();

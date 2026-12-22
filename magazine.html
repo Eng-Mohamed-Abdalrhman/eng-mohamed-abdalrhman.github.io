@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Magazine — Mohamed Abdalrhman Elyas Ahmed, Civil Engineer</title>
+<meta name="description" content="Digital engineering portfolio magazine of Mohamed Abdalrhman Elyas Ahmed — Civil Engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e3b4a;--navy2:#082a35;--brass:#c9a96e;--ink:#1b262c;--mute:#5a6b70;--paper:#fbfaf7;--desk:#1a2226}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 30%,#2a363c 0%,var(--desk) 70%);color:#eef3f4;font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
+[dir=rtl] body,[dir=rtl] .pg{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+button{font:inherit}
+.bar{position:fixed;inset:0 0 auto 0;height:58px;display:flex;align-items:center;gap:8px;padding:0 12px;background:rgba(8,20,25,.82);backdrop-filter:blur(8px);z-index:50}
+.bar .home{color:#fff;text-decoration:none;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .home b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);font:600 13px "IBM Plex Serif",serif;flex:none}
+.sp{flex:1}
+.tb{min-width:40px;height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.tb:hover,.tb:focus-visible{background:rgba(255,255,255,.12)}
+.tb[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#14272e}
+.tb svg{width:18px;height:18px}
+.num{font-variant-numeric:tabular-nums;font-size:13px;color:#cfdadd;min-width:72px;text-align:center}
+@media(max-width:640px){.bar{gap:5px;padding:0 8px}.bar .home span{display:none}.tb .lbl{display:none}.tb{min-width:36px;padding:0 8px}.num{min-width:50px;font-size:12px}.hint{width:88%;text-align:center}}
+.stage{position:absolute;inset:58px 0 0 0;display:grid;place-items:center;perspective:2600px;touch-action:pan-y}
+.shift{transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.book{position:relative;transform-style:preserve-3d}
+[dir=rtl] .book{transform:scaleX(-1)}
+[dir=rtl] .pg{transform:scaleX(-1)}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+.face.back{transform:rotateY(180deg)}
+.face.front{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.35)}
+.face.back{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.35)}
+.face{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%);opacity:0;transition:opacity .9s}
+.leaf.turning .shade{opacity:1}
+/* single page (phones) */
+.single{position:relative;transform-style:preserve-3d}
+.single .sp1{position:absolute;inset:0;transform-origin:0 50%;transition:transform .7s cubic-bezier(.4,.1,.2,1),opacity .7s;background:var(--paper);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.single .sp1.out-next{transform:rotateY(-110deg);opacity:0}
+.single .sp1.out-prev{transform:translateX(40%) rotateY(30deg);opacity:0}
+.single .sp1.hide{display:none}
+[dir=rtl] .single .sp1{transform-origin:100% 50%}
+[dir=rtl] .single .sp1.out-next{transform:rotateY(110deg)}
+[dir=rtl] .single .sp1.out-prev{transform:translateX(-40%) rotateY(-30deg)}
+/* page designs */
+.pg{position:absolute;inset:0;color:var(--ink);display:flex;flex-direction:column}
+.pg img{display:block;width:100%;height:100%;object-fit:cover;background:#e9e6e0}
+.pn{position:absolute;bottom:2.4%;font-size:clamp(9px,1.3vh,12px);color:var(--mute);letter-spacing:.08em}
+.pn.r{right:5%}.pn.l{left:5%}
+.cover{background:#0b2730;color:#fff}
+.cover img{position:absolute;inset:0}
+.cover .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,38,.15) 0%,rgba(8,30,38,.35) 45%,rgba(8,30,38,.94) 78%)}
+.cover .tx{position:absolute;left:8%;right:8%;bottom:8%}
+.kick{font-size:clamp(9px,1.4vh,12px);letter-spacing:.3em;color:var(--brass);text-transform:uppercase}
+.cover h1{font:600 clamp(20px,4.2vh,40px)/1.08 "IBM Plex Serif",serif;margin:.5em 0 .3em;letter-spacing:.02em}
+[dir=rtl] .cover h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.cover .role{font-size:clamp(12px,2vh,17px);color:#e6eef0}
+.cover .meta{margin-top:1.1em;font-size:clamp(9px,1.4vh,12px);color:#bcd0d5;border-top:1px solid rgba(201,169,110,.6);padding-top:.9em}
+.toc{padding:11% 10% 8%;background:var(--paper)}
+.toc h2,.chap h2,.exp h2,.cont h2{font:600 clamp(18px,3.4vh,32px)/1.15 "IBM Plex Serif",serif;color:var(--navy);margin:.3em 0 .8em}
+[dir=rtl] .toc h2,[dir=rtl] .chap h2,[dir=rtl] .exp h2,[dir=rtl] .cont h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{display:flex;align-items:baseline;gap:.8em;padding:.75em 0;border-bottom:1px solid #e3ded4;font-size:clamp(11px,1.8vh,15px);cursor:pointer}
+.toc li b{color:var(--brass);font:600 1.3em "IBM Plex Serif",serif;min-width:1.8em}
+.toc li span{flex:1}.toc li i{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.toc li:hover span{color:var(--navy);text-decoration:underline}
+.chap .im{height:60%}
+.chap .tx{padding:7% 9%;flex:1;background:var(--paper)}
+.chap .big{font:600 clamp(34px,8vh,74px)/1 "IBM Plex Serif",serif;color:var(--brass)}
+.chap h2{margin:.25em 0 .4em}
+.chap p{font-size:clamp(11px,1.8vh,15px);color:var(--mute);line-height:1.55;margin:0}
+.chap.dw .im{background:#fff;padding:4%}.chap.dw .im img{object-fit:contain;background:#fff}
+.full figure,.duo figure,.trio figure,.land figure{margin:0;position:relative;overflow:hidden}
+.full figure{position:absolute;inset:0}
+figcaption{position:absolute;left:4%;bottom:4%;max-width:86%;background:rgba(10,30,38,.78);color:#fff;font-size:clamp(9px,1.45vh,12.5px);padding:.45em .8em;border-radius:4px;line-height:1.35}
+[dir=rtl] figcaption{left:auto;right:4%}
+.duo{display:grid;grid-template-rows:1fr 1fr;gap:1.6%;padding:5% 5% 8%;background:var(--paper)}
+.land{display:grid;grid-template-rows:1fr 1fr;gap:1.6%;padding:5% 5% 8%;background:var(--paper)}
+.trio{display:grid;grid-template:1.35fr 1fr/1fr 1fr;gap:1.6%;padding:5% 5% 8%;background:var(--paper)}
+.trio figure:first-child{grid-column:1/3}
+.dwg{background:#fff;padding:7% 6% 9%;display:flex;flex-direction:column;gap:3%}
+.dwg .lab{font-size:clamp(8px,1.3vh,11px);letter-spacing:.25em;color:var(--brass);text-transform:uppercase}
+.dwg figure{margin:0;flex:1;display:flex;flex-direction:column;min-height:0;border:1px solid #e6e2da;border-radius:4px;background:#fff}
+.dwg figure img{object-fit:contain;background:#fff;flex:1;min-height:0;padding:3%}
+.dwg .dc{position:static;background:none;color:var(--ink);padding:.6em .9em;border-top:1px solid #eee;max-width:none;font-size:clamp(9px,1.45vh,12.5px)}
+.exp{padding:10% 9% 9%;background:var(--paper)}
+.exp ol{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--brass)}
+.exp li{padding:0 0 1.05em 1em;position:relative}
+[dir=rtl] .exp li{padding:0 1em 1.05em 0}
+.exp li::before{content:"";position:absolute;inset-inline-start:-6px;top:.35em;width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.exp .w{font-size:clamp(8px,1.3vh,11px);color:var(--mute);letter-spacing:.05em}
+.exp .t{font-weight:600;color:var(--navy);font-size:clamp(11px,1.75vh,15px);margin:.15em 0}
+.exp .o{font-size:clamp(9.5px,1.5vh,13px);color:var(--ink)}
+.cont{background:var(--navy);color:#fff;padding:12% 9%}
+.cont h2{color:#fff}
+.cont .kick{margin-bottom:.8em;display:block}
+.cont ul{list-style:none;padding:0;margin:1.2em 0}
+.cont li{padding:.7em 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(11px,1.8vh,15px);display:flex;gap:.8em;align-items:center}
+.cont a{color:#fff;text-decoration:none;border-bottom:1px solid var(--brass)}
+.cont .ic{width:1.6em;height:1.6em;display:inline-grid;place-items:center;border-radius:50%;background:rgba(201,169,110,.2);color:var(--brass);flex:none}
+.cont .go{display:inline-block;margin-top:1.4em;padding:.8em 1.4em;background:var(--brass);color:#14272e;border:0;border-radius:999px;font-weight:600;font-size:clamp(11px,1.7vh,14px)}
+.cont .ph{position:absolute;inset:auto 0 0 0;height:30%;opacity:.25}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* overlays */
+.ovl{position:fixed;inset:0;z-index:80;background:rgba(6,14,18,.94);display:none;overflow:auto}
+.ovl.on{display:block}
+.ovl .x{position:fixed;top:10px;right:12px;z-index:2}
+[dir=rtl] .ovl .x{right:auto;left:12px}
+.zoomwrap{padding:64px 12px 30px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.zoomwrap img{max-width:min(1600px,100%);width:auto;height:auto;background:#fff;cursor:zoom-in;border-radius:4px}
+.zoomwrap img.z{max-width:none;width:200%;cursor:zoom-out}
+.zoomwrap p{margin:0;color:#cfdadd;font-size:13px;text-align:center}
+.tocbox{max-width:560px;margin:70px auto 30px;padding:0 18px}
+.tocbox h2{font:600 26px "IBM Plex Serif",serif;color:#fff}
+[dir=rtl] .tocbox h2{font-family:"IBM Plex Sans Arabic",sans-serif}
+.tocbox button.it{display:flex;width:100%;gap:12px;align-items:baseline;text-align:start;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:14px 4px;cursor:pointer;font-size:15px}
+.tocbox button.it b{color:var(--brass);min-width:2em}
+.tocbox button.it i{margin-inline-start:auto;font-style:normal;color:#9fb3b9}
+.tocbox form{display:flex;gap:8px;margin-top:22px;align-items:center;color:#cfdadd;font-size:14px}
+.tocbox input{width:80px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:0 10px;font:inherit}
+.hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;color:#9fb3b9;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;transition:opacity 1s;pointer-events:none;z-index:40}
+.edge{position:absolute;top:0;bottom:0;width:18%;z-index:30;cursor:pointer}
+.edge.n{right:0}.edge.p{left:0}
+[dir=rtl] #prev svg,[dir=rtl] #next svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.leaf,.shift,.single .sp1{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <a class="home" href="index.html" id="home"><b>MA</b><span id="homeT"></span></a>
+ <span class="sp"></span>
+ <button class="tb" id="prev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+ <span class="num ltr" id="num" aria-live="polite"></span>
+ <button class="tb" id="next" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+ <button class="tb" id="tocB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl" id="tocL"></span></button>
+ <button class="tb" id="zoomB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span class="lbl" id="zoomL"></span></button>
+ <button class="tb" id="sndB" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndW" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+ <button class="tb" id="langB" type="button"></button>
+</div>
+<div class="stage" id="stage"></div>
+<div class="hint" id="hint"></div>
+<div class="ovl" id="zoomO" role="dialog" aria-modal="true"><button class="tb x" type="button" data-close>✕</button><div class="zoomwrap" id="zoomW"></div></div>
+<div class="ovl" id="tocO" role="dialog" aria-modal="true"><button class="tb x" type="button" data-close>✕</button><div class="tocbox" id="tocW"></div></div>
+<script>
+(function(){
+const DATA={"chapters": [["01", ["Featured Works", "أعمال مميزة"], ["Villa interiors, luxury bathrooms, marble and office fit-out — finished to handover.", "تشطيبات داخلية للفلل وحمّامات فاخرة ورخام وتجهيز مكاتب — حتى التسليم."]], ["02", ["Technical Office & Engineering Drawings", "المكتب الفني والمخططات الهندسية"], ["Architectural, electrical, interior and landscape drawings from the technical office.", "مخططات معمارية وكهربائية وتصميم داخلي وتنسيق مواقع من أعمال المكتب الفني."]], ["03", ["Construction, Maintenance & Renovation", "الإنشاء والصيانة والتجديد"], ["Structure, blockwork, building services first fix and handover.", "الهيكل والبلوك والتمديدات والتسليم."]], ["04", ["Specialised Works", "الأعمال المتخصصة"], ["Marble, tiling, gypsum, painting and roof waterproofing.", "الرخام والبلاط والجبس والدهانات والعزل المائي للأسطح."]], ["05", ["External Works", "الأعمال الخارجية"], ["Landscape, kerbs and interlock paving.", "تنسيق المواقع والبردورات ورصف الإنترلوك."]]], "pages": [{"t": "cover", "img": {"src": "img/full/41.jpg", "cap": ["Completed villa façade", "واجهة فيلا مكتملة"]}}, {"t": "toc"}, {"t": "chapter", "ch": 0, "img": {"src": "img/full/91.jpg", "cap": ["Bedroom with cove lighting and parquet", "غرفة نوم بإنارة مخفية وأرضية باركيه"]}}, {"t": "full", "img": {"src": "img/full/85.jpg", "cap": ["Master bedroom with wall paneling", "غرفة النوم الرئيسية بتجاليد جدارية"]}}, {"t": "land", "img": {"src": "img/full/83.jpg", "cap": ["Master bathroom vanity and bathtub", "مغسلة وحوض استحمام الحمّام الرئيسي"]}, "img2": {"src": "img/full/93.jpg", "cap": ["Wall of fitted wardrobes", "خزائن حائط مدمجة"]}}, {"t": "full", "img": {"src": "img/full/77.jpg", "cap": ["Freestanding jacuzzi bathtub", "حوض جاكوزي مستقل"]}}, {"t": "duo", "imgs": [{"src": "img/full/12.jpg", "cap": ["Completed office space", "مكتب مكتمل"]}, {"src": "img/full/09.jpg", "cap": ["Carpet tiles and glass partitions", "موكيت وقواطع زجاجية"]}]}, {"t": "full", "img": {"src": "img/full/60.jpg", "cap": ["Marble staircase with wrought-iron balustrade", "درج رخام مع درابزين حديد مشغول"]}}, {"t": "duo", "imgs": [{"src": "img/full/58.jpg", "cap": ["Living area and marble flooring", "صالة بأرضية رخام"]}, {"src": "img/full/63.jpg", "cap": ["Marble upper hall", "صالة علوية بأرضية رخام"]}]}, {"t": "chapter", "ch": 1, "img": {"src": "img/drawings/full/d05.jpg", "thumb": "img/drawings/thumb/d05.jpg", "cap": ["Ground floor — lighting layout", "الدور الأرضي — مخطط الإنارة"], "dwg": 1}}, {"t": "dwg2", "imgs": [{"src": "img/drawings/full/d01.jpg", "thumb": "img/drawings/thumb/d01.jpg", "cap": ["Villa — ground floor plan (1:100)", "فيلا — مسقط الدور الأرضي (1:100)"], "dwg": 1}, {"src": "img/drawings/full/d02.jpg", "thumb": "img/drawings/thumb/d02.jpg", "cap": ["Villa — first floor plan (1:100)", "فيلا — مسقط الدور الأول (1:100)"], "dwg": 1}]}, {"t": "dwg1", "img": {"src": "img/drawings/full/d04.jpg", "thumb": "img/drawings/thumb/d04.jpg", "cap": ["BSF Villa 8 — ground floor and landscape layout", "فيلا BSF رقم 8 — مسقط الدور الأرضي وتنسيق الموقع"], "dwg": 1}}, {"t": "dwg1", "img": {"src": "img/drawings/full/d09.jpg", "thumb": "img/drawings/thumb/d09.jpg", "cap": ["Bayt Al Tawazun — second floor electrical plan", "بيت التوازن — مخطط كهرباء الدور الثاني"], "dwg": 1}}, {"t": "dwg2", "imgs": [{"src": "img/drawings/full/d06.jpg", "thumb": "img/drawings/thumb/d06.jpg", "cap": ["Ground floor — ceiling layout", "الدور الأرضي — مخطط الأسقف"], "dwg": 1}, {"src": "img/drawings/full/d07.jpg", "thumb": "img/drawings/thumb/d07.jpg", "cap": ["Ground floor — data, TV, telephone & home automation", "الدور الأرضي — البيانات والتلفزيون والهاتف والتحكم المنزلي"], "dwg": 1}]}, {"t": "dwg1", "img": {"src": "img/drawings/full/d10.jpg", "thumb": "img/drawings/thumb/d10.jpg", "cap": ["Office floor — directors' offices and open workstations", "دور مكاتب — مكاتب المديرين ومحطات العمل المفتوحة"], "dwg": 1}}, {"t": "dwg2", "imgs": [{"src": "img/drawings/full/d12.jpg", "thumb": "img/drawings/thumb/d12.jpg", "cap": ["Reception lobby and secretary offices", "الاستقبال ومكاتب السكرتارية"], "dwg": 1}, {"src": "img/drawings/full/d14.jpg", "thumb": "img/drawings/thumb/d14.jpg", "cap": ["Home gym — furniture plan (1:35)", "صالة رياضية منزلية — مخطط الأثاث (1:35)"], "dwg": 1}]}, {"t": "dwg1", "img": {"src": "img/drawings/full/d17.jpg", "thumb": "img/drawings/thumb/d17.jpg", "cap": ["BSF Villa 8 — landscape and paving layout (June 2026)", "فيلا BSF رقم 8 — تنسيق الموقع والممرات (يونيو 2026)"], "dwg": 1}}, {"t": "dwg2", "imgs": [{"src": "img/drawings/full/d18.jpg", "thumb": "img/drawings/thumb/d18.jpg", "cap": ["Canary Vista — padel courts and interlock design", "كناري فيستا — ملاعب البادل وتصميم الإنترلوك"], "dwg": 1}, {"src": "img/drawings/full/d03.jpg", "thumb": "img/drawings/thumb/d03.jpg", "cap": ["Executive office floor — layout with room areas", "دور مكاتب إدارية — التوزيع ومساحات الغرف"], "dwg": 1}]}, {"t": "chapter", "ch": 2, "img": {"src": "img/full/29.jpg", "cap": ["Reinforcement cages", "أقفاص التسليح"]}}, {"t": "trio", "imgs": [{"src": "img/full/54.jpg", "cap": ["Steel frame and blockwork", "هيكل حديدي وأعمال بلوك"]}, {"src": "img/full/55.jpg", "cap": ["Blockwork walls", "جدران البلوك"]}, {"src": "img/full/10.jpg", "cap": ["Final cleaning before handover", "التنظيف النهائي قبل التسليم"]}]}, {"t": "chapter", "ch": 3, "img": {"src": "img/full/32.jpg", "cap": ["Marble flooring", "أرضيات الرخام"]}}, {"t": "trio", "imgs": [{"src": "img/full/37.jpg", "cap": ["Gypsum board ceiling", "سقف جبس بورد"]}, {"src": "img/full/43.jpg", "cap": ["Large-format porcelain tiling", "بلاط بورسلان كبير المقاس"]}, {"src": "img/full/40.jpg", "cap": ["Façade painting", "دهان الواجهة"]}]}, {"t": "trio", "imgs": [{"src": "img/full/50.jpg", "cap": ["Torch-applied waterproofing", "عزل لفائف بالحرارة"]}, {"src": "img/full/51.jpg", "cap": ["Roof waterproofing", "عزل السطح"]}, {"src": "img/full/57.jpg", "cap": ["Membrane overlap detail", "تفصيلة تراكب اللفائف"]}]}, {"t": "chapter", "ch": 4, "img": {"src": "img/full/17.jpg", "cap": ["Curved interlock walkway", "ممر إنترلوك منحني"]}}, {"t": "duo", "imgs": [{"src": "img/full/19.jpg", "cap": ["Circular paving feature", "ساحة دائرية بالإنترلوك"]}, {"src": "img/full/24.jpg", "cap": ["Completed interlock walkway", "ممر إنترلوك مكتمل"]}]}, {"t": "exp"}, {"t": "contact", "img": {"src": "img/full/91.jpg", "cap": ["Bedroom with cove lighting and parquet", "غرفة نوم بإنارة مخفية وأرضية باركيه"]}}]};
+const PG=DATA.pages,CH=DATA.chapters,N=PG.length;
+let L="en";try{const s=localStorage.getItem("lang");if(s==="ar"||s==="en")L=s}catch(e){}
+try{const q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en"){L=q;try{localStorage.setItem("lang",L)}catch(e){}}}catch(e){}
+const T={en:{dir:"ltr",home:"Back to portfolio",toc:"Contents",zoom:"Zoom",lang:"العربية",page:"Page",go:"Go",of:"of",hint:"Click the page edge, swipe or use the arrow keys to turn pages",sndOn:"Page sound on",sndOff:"Page sound off",
+ name:"MOHAMED ABDALRHMAN ELYAS AHMED",role:"Civil Engineer — Project & Site Engineering · Technical Office",kick:"Engineering Portfolio · 2026",meta:"SCE Accredited Engineer · 7+ years in construction, finishing, maintenance and technical office",
+ exp:"Professional Experience",cont:"Contact",contK:"Let's discuss your next project",visit:"Visit the full portfolio",tech:"Technical Office",zoomH:"Tap an image to enlarge · scroll to pan"},
+ ar:{dir:"rtl",home:"العودة إلى البورتفوليو",toc:"الفهرس",zoom:"تكبير",lang:"English",page:"الصفحة",go:"انتقال",of:"من",hint:"اضغط على طرف الصفحة أو اسحب أو استخدم الأسهم لتقليب الصفحات",sndOn:"صوت التقليب مفعّل",sndOff:"صوت التقليب متوقف",
+ name:"محمد عبدالرحمن الياس احمد",role:"مهندس مدني — هندسة المشاريع والمواقع · المكتب الفني",kick:"البورتفوليو الهندسي · 2026",meta:"مهندس معتمد من الهيئة السعودية للمهندسين · أكثر من 7 سنوات في الإنشاء والتشطيبات والصيانة والمكتب الفني",
+ exp:"الخبرات المهنية",cont:"التواصل",contK:"لنناقش مشروعك القادم",visit:"زيارة البورتفوليو الكامل",tech:"المكتب الفني",zoomH:"اضغط على الصورة للتكبير · اسحب للتنقل"}};
+const EXP=[["Feb 2022 – Present","فبراير 2022 – حتى الآن","Civil Engineer","مهندس مدني","Mostafa Mohammed Al-Rabh General Contracting Est. — Saudi Arabia","مؤسسة مصطفى محمد الربح للمقاولات العامة — السعودية"],
+ ["2020 – Oct 2022","2020 – أكتوبر 2022","Engineering Administration Manager","مدير الإدارة الهندسية","Blanco Group","مجموعة بلانكو"],
+ ["Sep 2020 – Dec 2020","سبتمبر 2020 – ديسمبر 2020","Civil Engineer","مهندس مدني","Ministry of Infrastructure and Urban Development — Gedaref, Sudan","وزارة البنى التحتية والتنمية العمرانية — القضارف، السودان"],
+ ["Jun 2019 – Jun 2020","يونيو 2019 – يونيو 2020","Civil Engineer","مهندس مدني","Sudanese Judicial Authority — Engineering Affairs","السلطة القضائية السودانية — إدارة الشؤون الهندسية"],
+ ["Dec 2018 – Dec 2019","ديسمبر 2018 – ديسمبر 2019","Civil Engineer","مهندس مدني","General Administration of Urban Planning and Public Utilities","الإدارة العامة للتخطيط العمراني والمرافق العامة"],
+ ["Oct 2017 – Dec 2017","أكتوبر 2017 – ديسمبر 2017","Trainee Civil Engineer","مهندس مدني متدرب","Al Tawfiq Engineering Company","شركة التوفيق الهندسية"]];
+const a=()=>L=="ar"?1:0,t=()=>T[L];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const chapStart=CH.map((c,i)=>PG.findIndex(p=>p.t=="chapter"&&p.ch==i));
+const im=(o,cls)=>`<img data-src="${o.src}" alt="${esc(o.cap[a()])}"${cls?` class="${cls}"`:""}>`;
+const fig=o=>`<figure>${im(o)}<figcaption>${esc(o.cap[a()])}</figcaption></figure>`;
+const dfig=o=>`<figure>${im(o)}<figcaption class="dc">${esc(o.cap[a()])}</figcaption></figure>`;
+const pn=i=>i?`<span class="pn ${(i%2==1)!==(L=="ar")?"l":"r"} ltr">${String(i+1).padStart(2,"0")}</span>`:"";
+function html(i){const p=PG[i],x=t(),A=a();let h="";
+ if(p.t=="cover")h=`<div class="pg cover">${im(p.img)}<div class="ov"></div><div class="tx"><div class="kick">${x.kick}</div><h1>${x.name}</h1><div class="role">${x.role}</div><div class="meta">${x.meta}</div></div></div>`;
+ else if(p.t=="toc")h=`<div class="pg toc"><div class="kick">${x.kick}</div><h2>${x.toc}</h2><ol>${CH.map((c,k)=>`<li data-go="${chapStart[k]}"><b class="ltr">${c[0]}</b><span>${c[1][A]}</span><i class="ltr">${String(chapStart[k]+1).padStart(2,"0")}</i></li>`).join("")}<li data-go="${N-2}"><b class="ltr">06</b><span>${x.exp}</span><i class="ltr">${String(N-1).padStart(2,"0")}</i></li><li data-go="${N-1}"><b class="ltr">07</b><span>${x.cont}</span><i class="ltr">${String(N).padStart(2,"0")}</i></li></ol></div>`;
+ else if(p.t=="chapter"){const c=CH[p.ch];h=`<div class="pg chap${p.img.dwg?" dw":""}"><div class="im">${im(p.img)}</div><div class="tx"><div class="big ltr">${c[0]}</div><h2>${c[1][A]}</h2><p>${c[2][A]}</p></div></div>`}
+ else if(p.t=="full")h=`<div class="pg full">${fig(p.img)}</div>`;
+ else if(p.t=="land")h=`<div class="pg land">${fig(p.img)}${fig(p.img2)}</div>`;
+ else if(p.t=="duo")h=`<div class="pg duo">${p.imgs.map(fig).join("")}</div>`;
+ else if(p.t=="trio")h=`<div class="pg trio">${p.imgs.map(fig).join("")}</div>`;
+ else if(p.t=="dwg1")h=`<div class="pg dwg"><div class="lab">${x.tech}</div>${dfig(p.img)}</div>`;
+ else if(p.t=="dwg2")h=`<div class="pg dwg"><div class="lab">${x.tech}</div>${p.imgs.map(dfig).join("")}</div>`;
+ else if(p.t=="exp")h=`<div class="pg exp"><div class="kick">06</div><h2>${x.exp}</h2><ol>${EXP.map(e=>`<li><div class="w">${e[A]}</div><div class="t">${e[2+A]}</div><div class="o">${e[4+A]}</div></li>`).join("")}</ol></div>`;
+ else if(p.t=="contact")h=`<div class="pg cont"><span class="kick">07 · ${x.cont}</span><h2>${x.contK}</h2><ul>
+  <li><span class="ic">☎</span><a class="ltr" href="tel:+966506048872">+966 50 604 8872</a></li>
+  <li><span class="ic">✉</span><a class="ltr" href="mailto:eng.mohamed.elyas@gmail.com">eng.mohamed.elyas@gmail.com</a></li>
+  <li><span class="ic">◎</span><a class="ltr" href="https://wa.me/966506048872" target="_blank" rel="noopener">WhatsApp</a></li>
+  <li><span class="ic">🌐</span><a class="ltr" href="index.html?lang=${L}">eng-mohamed-abdalrhman.github.io</a></li></ul>
+  <a class="go" href="index.html?lang=${L}">${x.visit}</a></div>`;
+ else h=`<div class="pg" style="background:var(--paper)"></div>`;
+ return h.replace(/<\/div>$/,pn(i)+"</div>");}
+/* ---------- layout ---------- */
+const stage=document.getElementById("stage");
+let spread=false,f=0,cur=0,busy=false,leaves=0,pw=0,ph=0;
+function sizes(){const W=innerWidth,H=innerHeight-58-28;spread=W>=900&&W/H>1.05;
+ if(spread){pw=Math.min((W-60)/2,H*0.72)}else{pw=Math.min(W-16,H*0.72)}ph=pw/0.72}
+function build(){sizes();stage.innerHTML="";
+ if(spread){leaves=Math.ceil(N/2);
+  const shift=document.createElement("div");shift.className="shift";shift.id="shift";
+  const b=document.createElement("div");b.className="book spread";b.style.width=pw*2+"px";b.style.height=ph+"px";
+  for(let k=0;k<leaves;k++){const l=document.createElement("div");l.className="leaf";l.dataset.k=k;
+   l.innerHTML=`<div class="face front">${html(2*k)}</div><div class="face back">${2*k+1<N?html(2*k+1):`<div class="pg" style="background:var(--navy2)"></div>`}</div><div class="shade"></div>`;b.appendChild(l)}
+  b.insertAdjacentHTML("beforeend",`<div class="edge p" data-e="p"></div><div class="edge n" data-e="n"></div>`);
+  shift.appendChild(b);stage.appendChild(shift);f=cur%2?(cur+1)/2:cur/2;setLeaves(true);
+ }else{const s=document.createElement("div");s.className="single";s.style.width=pw+"px";s.style.height=ph+"px";
+  for(let i=0;i<N;i++){const d=document.createElement("div");d.className="sp1"+(i==cur?"":" hide");d.dataset.i=i;d.innerHTML=html(i);s.appendChild(d)}
+  s.insertAdjacentHTML("beforeend",`<div class="edge p" data-e="p"></div><div class="edge n" data-e="n"></div>`);stage.appendChild(s)}
+ load();ui();}
+function setLeaves(instant){const ls=[...stage.querySelectorAll(".leaf")];
+ ls.forEach(l=>{const k=+l.dataset.k;if(instant)l.style.transition="none";l.classList.toggle("flipped",k<f);l.style.zIndex=k<f?k+1:leaves-k;
+  if(instant){void l.offsetWidth;l.style.transition=""}});
+ const sh=document.getElementById("shift");if(sh){if(instant)sh.style.transition="none";const dx=f==0?-pw/2:f>=leaves?pw/2:0;sh.style.transform=`translateX(${(L=="ar"?-1:1)*dx}px)`;if(instant){void sh.offsetWidth;sh.style.transition=""}}
+ cur=f==0?0:Math.min(2*f-1,N-1);}
+function visible(){if(!spread)return[cur];const r=[];if(f>0)r.push(2*f-1);if(f<leaves&&2*f<N)r.push(2*f);return r}
+function load(){const v=visible(),lo=Math.min(...v)-4,hi=Math.max(...v)+5;
+ stage.querySelectorAll("img[data-src]").forEach(img=>{const host=img.closest("[data-i]")||img.closest(".leaf");const i=host.dataset.i!==undefined?+host.dataset.i:2*+host.dataset.k+(img.closest(".back")?1:0);if(i>=lo&&i<=hi){img.src=img.dataset.src;img.removeAttribute("data-src")}})}
+function ui(){const x=t(),v=visible();document.getElementById("num").textContent=v.map(i=>i+1).join("–")+" / "+N;
+ document.getElementById("prev").disabled=spread?f==0:cur==0;document.getElementById("next").disabled=spread?f>=leaves:cur>=N-1;}
+function snd(){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const d=.42,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=b.getChannelData(0);
+ for(let i=0;i<c.length;i++){const p=i/c.length;c[i]=(Math.random()*2-1)*Math.pow(1-p,2.2)*(0.35+0.65*Math.sin(Math.PI*Math.min(1,p*4)))}
+ const s=ac.createBufferSource();s.buffer=b;const fl=ac.createBiquadFilter();fl.type="bandpass";fl.frequency.value=2200;fl.Q.value=.6;const g=ac.createGain();g.gain.value=.16;s.connect(fl).connect(g).connect(ac.destination);s.start()}catch(e){}}
+let sound=false,ac=null;try{sound=localStorage.getItem("magSound")=="1"}catch(e){}
+function turn(d){if(busy)return;
+ if(spread){const nf=f+d;if(nf<0||nf>leaves)return;busy=true;const k=d>0?f:f-1,l=stage.querySelector(`.leaf[data-k="${k}"]`);l.style.zIndex=leaves+5;l.classList.add("turning");f=nf;
+  l.classList.toggle("flipped",d>0);const sh=document.getElementById("shift");const dx=f==0?-pw/2:f>=leaves?pw/2:0;sh.style.transform=`translateX(${(L=="ar"?-1:1)*dx}px)`;cur=f==0?0:Math.min(2*f-1,N-1);snd();load();ui();
+  setTimeout(()=>{l.classList.remove("turning");setLeaves(false);busy=false},920);}
+ else{const ni=cur+d;if(ni<0||ni>=N)return;busy=true;const o=stage.querySelector(`.sp1[data-i="${cur}"]`),n=stage.querySelector(`.sp1[data-i="${ni}"]`);
+  n.classList.remove("hide");n.style.zIndex=1;o.style.zIndex=2;if(d<0){n.style.zIndex=3;n.classList.add("out-next");void n.offsetWidth;n.classList.remove("out-next")}else{o.classList.add("out-next")}
+  cur=ni;snd();load();ui();setTimeout(()=>{o.classList.add("hide");o.classList.remove("out-next","out-prev");o.style.zIndex="";n.style.zIndex="";busy=false},720)}}
+function goTo(i){i=Math.max(0,Math.min(N-1,i));if(spread){f=i==0?0:(i%2?(i+1)/2:i/2);setLeaves(true)}else{stage.querySelectorAll(".sp1").forEach(s=>s.classList.toggle("hide",+s.dataset.i!=i));cur=i}load();ui()}
+/* ---------- events ---------- */
+const rtl=()=>L=="ar";
+document.getElementById("prev").onclick=()=>turn(-1);
+document.getElementById("next").onclick=()=>turn(1);
+addEventListener("keydown",e=>{if(document.querySelector(".ovl.on")){if(e.key=="Escape")closeO();return}
+ if(e.key=="ArrowRight")turn(rtl()?-1:1);if(e.key=="ArrowLeft")turn(rtl()?1:-1);if(e.key=="PageDown"||e.key==" ")turn(1);if(e.key=="PageUp")turn(-1);if(e.key=="Home")goTo(0);if(e.key=="End")goTo(N-1)});
+stage.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){goTo(+g.dataset.go);return}
+ const ed=e.target.closest("[data-e]");if(ed){const r=stage.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;turn(right!==rtl()?1:-1)}});
+let sx=null,sy=null;stage.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
+stage.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){turn((dx<0)!==rtl()?1:-1)}});
+function openO(id){document.getElementById(id).classList.add("on")}
+function closeO(){document.querySelectorAll(".ovl.on").forEach(o=>o.classList.remove("on"))}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeO);
+document.getElementById("zoomB").onclick=()=>{const imgs=[];visible().forEach(i=>{const p=PG[i];[p.img,p.img2,...(p.imgs||[])].filter(Boolean).forEach(o=>imgs.push(o))});
+ document.getElementById("zoomW").innerHTML=`<p>${t().zoomH}</p>`+(imgs.length?imgs.map(o=>`<img src="${o.src}" alt="${esc(o.cap[a()])}"><p>${esc(o.cap[a()])}</p>`).join(""):"");openO("zoomO")};
+document.getElementById("zoomW").addEventListener("click",e=>{if(e.target.tagName=="IMG")e.target.classList.toggle("z")});
+document.getElementById("tocB").onclick=()=>{const x=t();document.getElementById("tocW").innerHTML=`<h2>${x.toc}</h2>`+
+ [[0,"00",x.kick]].concat(CH.map((c,k)=>[chapStart[k],c[0],c[1][a()]])).concat([[N-2,"06",x.exp],[N-1,"07",x.cont]]).map(r=>`<button class="it" type="button" data-to="${r[0]}"><b class="ltr">${r[1]}</b><span>${r[2]}</span><i class="ltr">${x.page} ${r[0]+1}</i></button>`).join("")+
+ `<form id="gof"><label for="gon">${x.page}</label><input id="gon" type="number" min="1" max="${N}" inputmode="numeric"><span>${x.of} ${N}</span><button class="tb" type="submit">${x.go}</button></form>`;openO("tocO");
+ document.getElementById("gof").onsubmit=ev=>{ev.preventDefault();const v=+document.getElementById("gon").value;if(v){closeO();goTo(v-1)}}};
+document.getElementById("tocW").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(b){closeO();goTo(+b.dataset.to)}});
+function sndUI(){const b=document.getElementById("sndB");b.setAttribute("aria-pressed",sound);b.title=b.ariaLabel=sound?t().sndOn:t().sndOff;document.getElementById("sndW").style.opacity=sound?1:.25}
+document.getElementById("sndB").onclick=()=>{sound=!sound;try{localStorage.setItem("magSound",sound?"1":"0")}catch(e){}sndUI();if(sound)snd()};
+document.getElementById("langB").onclick=()=>{L=L=="en"?"ar":"en";try{localStorage.setItem("lang",L)}catch(e){}apply()};
+function apply(){const x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;document.getElementById("homeT").textContent=x.home;document.getElementById("home").href="index.html?lang="+L;
+ document.getElementById("tocL").textContent=x.toc;document.getElementById("zoomL").textContent=x.zoom;document.getElementById("langB").textContent=x.lang;
+ document.getElementById("prev").ariaLabel=L=="ar"?"الصفحة السابقة":"Previous page";document.getElementById("next").ariaLabel=L=="ar"?"الصفحة التالية":"Next page";
+ document.title=(L=="ar"?"مجلة البورتفوليو — ":"Portfolio Magazine — ")+x.name;
+ const h=document.getElementById("hint");h.textContent=x.hint;h.style.opacity=1;clearTimeout(apply.t);apply.t=setTimeout(()=>h.style.opacity=0,4500);sndUI();build()}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+const h0=parseInt(location.hash.replace("#p",""));if(h0>0)cur=Math.min(N-1,h0-1);
+apply();
+})();
+</script>
+</body>
+</html>

@@ -28,3 +28,9 @@ Bilingual (English / Arabic) personal engineering portfolio, published with GitH
 - All project photos in `img/full/` and `img/thumb/` carry a burned-in, centred, semi-transparent watermark: "MOHAMED ABDALRHMAN ELYAS AHMED — ENGINEERING PORTFOLIO".
 - Clean originals are NOT stored in this public repository (owner keeps them privately). New photos: watermark the clean copy with `watermark.py` (same size, same JPEG quantisation tables), then add it here.
 - Logos (`assets/logos/`) and certificates (`img/certs/`, `docs/certs/`) are never watermarked.
+
+## Engineering drawings & magazine (Dec 2026)
+- `img/drawings/full|thumb/dNN.jpg`: display copies of 18 drawing pages (14 unique source PDFs, one exact duplicate excluded). Each carries a small "MOHAMED ELYAS | ENGINEERING PORTFOLIO" mark placed only in blank margin (or a white footer strip when no blank margin exists). Original PDFs are not published.
+- Section 05 "Technical office & engineering drawings" on the homepage; `DWG` array in `assets/app.js`.
+- Gallery "All" view follows the curated `ORDER` array (premium works first, interlock last).
+- `magazine.html`: page-flip digital magazine (EN/AR, touch swipe, contents, zoom, optional page sound). Rebuild from `/home/claude/mag/build.py` pattern or edit its embedded data.
